@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX Trading — Professional Market Platform</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- Application Layout (loaded from layout.html) -->
+  <div id="app-root"></div>
+
+  <!-- Firebase SDK v10+ (Module Imports) -->
+  <script type="module">
+    import { initializeApp }                                       from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword,
+             createUserWithEmailAndPassword, signOut, updateProfile,
+             updatePassword, EmailAuthProvider, reauthenticateWithCredential }
+                                                                   from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, addDoc,
+             collection, query, orderBy, limit, getDocs, serverTimestamp,
+             increment, runTransaction }                           from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+    // ═══════════════════════════════════════════════════════
+    // FIREBASE CONFIGURATION
+    // ═══════════════════════════════════════════════════════
+    const firebaseConfig = {
+      apiKey: "AIzaSyB-puw-pjUDJMyErg99OqmBRTO_WLwX46A",
+      authDomain: "apex-trading-5e56c.firebaseapp.com",
+      projectId: "apex-trading-5e56c",
+      storageBucket: "apex-trading-5e56c.firebasestorage.app",
+      messagingSenderId: "600712450232",
+      appId: "1:600712450232:web:975e033dc0882aa2faa44d",
+      measurementId: "G-KM3RH5F12Z"
+    };
+
+    // Initialize Firebase
+    const app  = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db   = getFirestore(app);
+
+    // Expose to global scope
+    window.firebaseApp  = app;
+    window.firebaseAuth = auth;
+    window.firebaseDB   = db;
+
+    // Expose Firestore helpers
+    window.fsHelpers = {
+      doc, getDoc, setDoc, updateDoc, addDoc, collection,
+      query, orderBy, limit, getDocs, serverTimestamp,
+      increment, runTransaction
+    };
+
+    // Expose Auth helpers
+    window.authHelpers = {
+      signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      signOut, updateProfile, updatePassword,
+      EmailAuthProvider, reauthenticateWithCredential,
+      onAuthStateChanged
+    };
+
+    console.log('✓ Firebase SDK loaded');
+  </script>
+
+  <!-- Load HTML Layout -->
+  <script>
+    fetch('html/layout.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('app-root').innerHTML = html;
+        console.log('✓ Layout loaded');
+        // Trigger main app initialization after layout is loaded
+        const script = document.createElement('script');
+        script.src = 'js/main.js';
+        document.body.appendChild(script);
+        
+        const chatbotScript = document.createElement('script');
+        chatbotScript.src = 'js/chatbot.js';
+        document.body.appendChild(chatbotScript);
+      })
+      .catch(err => {
+        console.error('Error loading layout:', err);
+        document.getElementById('app-root').innerHTML = '<div style="color: red; padding: 20px;">Error loading application. Make sure all files are in the correct location.</div>';
+      });
+  </script>
+</body>
+</html>
